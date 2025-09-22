@@ -4,10 +4,13 @@ const app = express();
 import {db} from "./config/db.js";
 import { favoritesTable } from "./db/schema.js";
 import { eq, and } from "drizzle-orm";
+import job from "./config/corn.js";
 
 const PORT = ENV.PORT || 5001;
 
 app.use(express.json())
+
+if(ENV.NODE_ENV == "production") job.start();
 
 app.get("/api/health",(req,res) => {
     res.status(200).json({success:true});
